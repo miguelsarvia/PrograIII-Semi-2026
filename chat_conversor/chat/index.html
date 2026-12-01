@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="dark">
+<html lang="es" data-bs-theme="dark">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CRUD - Academico - Python</title>
+  <title>Conversor de temperatura</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <!-- CSS -->
@@ -18,37 +18,57 @@
 </head>
 
 <body>
-  <nav class="navbar navbar-expand-lg bg-body-tertiary">
-    <div class="container-fluid">
-      <a class="navbar-brand" href="#">::.. SISTEMA ACADEMICO ..::</a>
-      <div class="collapse navbar-collapse" id="mnxAcademica">
-        <div class="navbar-nav">
-
-        </div>
-      </div>
+  <nav class="navbar bg-body-tertiary">
+    <div class="container">
+      <a class="navbar-brand" href="/">Conversor de temperatura</a>
     </div>
   </nav>
-  <div class="container-fluid">
-    <div class="position-absolute" id="conversor_grados">
-      <div class="card">
-        <div class="card-header">
-          <h3>Conversor de Grados</h3>
-        </div>
-        <div class="card-body">
-          <form id="frmConversor">
-            <div class="mb-3">
-              <label for="txtGradosCelsius" class="form-label">Celsius</label>
-              <input type="number" class="form-control" id="txtGradosCelsius" required>
-            </div>
-            <div class="mb-3">
-              <h3><span id="lblGradosFahrenheit" class="badge text-bg-light">Fahrenheit: 0</span></h3>
-            </div>
-            <button type="submit" class="btn btn-primary">Convertir</button>
-          </form>
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+          <div class="card-header">
+            <h1 class="h3 mb-0">Conversor de temperatura</h1>
+          </div>
+          <div class="card-body">
+            <form id="frmConversor">
+              <div class="mb-3">
+                <label for="fromUnit" class="form-label">Convertir desde</label>
+                <select id="fromUnit" class="form-select" required>
+                  <option value="" selected disabled>Selecciona la unidad de origen</option>
+                  <option value="celsius">Celsius (°C)</option>
+                  <option value="fahrenheit">Fahrenheit (°F)</option>
+                  <option value="kelvin">Kelvin (K)</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="toUnit" class="form-label">Convertir a</label>
+                <select id="toUnit" class="form-select" required>
+                  <option value="" selected disabled>Selecciona la unidad de destino</option>
+                  <option value="celsius">Celsius (°C)</option>
+                  <option value="fahrenheit">Fahrenheit (°F)</option>
+                  <option value="kelvin">Kelvin (K)</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="value" id="valueLabel" class="form-label">Temperatura</label>
+                <div class="input-group input-group-sm">
+                  <input type="number" class="form-control" id="value" step="any" required disabled>
+                  <button type="button" id="clearValue" class="btn btn-outline-secondary" aria-label="Limpiar temperatura" title="Limpiar campo" disabled>
+                    Limpiar
+                  </button>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" disabled>Convertir</button>
+            </form>
+            <p id="result" class="mt-4 mb-0 fs-5" role="status" aria-live="polite">
+              Selecciona las unidades de origen y destino.
+            </p>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+  </main>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"
     integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
@@ -59,22 +79,71 @@
   <!-- JavaScript -->
   <script src="//cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
   <script>
-    document.addEventListener("DOMContentLoaded", event => {
-      frmConversor.addEventListener('submit', async e => {
-        e.preventDefault();
-        let datos = {
-          celsius: txtGradosCelsius.value
-        };
-        let respuesta = await fetch('http://localhost:3000', {
+    const form = document.getElementById('frmConversor');
+    const fromUnit = document.getElementById('fromUnit');
+    const toUnit = document.getElementById('toUnit');
+    const valueInput = document.getElementById('value');
+    const clearButton = document.getElementById('clearValue');
+    const valueLabel = document.getElementById('valueLabel');
+    const result = document.getElementById('result');
+    const unitLabels = {
+      celsius: 'Celsius (°C)',
+      fahrenheit: 'Fahrenheit (°F)',
+      kelvin: 'Kelvin (K)'
+    };
+    const submitButton = form.querySelector('button[type="submit"]');
+
+    function updateSelection() {
+      const ready = Boolean(fromUnit.value && toUnit.value);
+      valueInput.value = '';
+      valueInput.disabled = !ready;
+      clearButton.disabled = !ready;
+      submitButton.disabled = !ready;
+      valueLabel.textContent = ready
+        ? `Temperatura en ${unitLabels[fromUnit.value]}`
+        : 'Temperatura';
+      result.textContent = ready
+        ? 'Ingresa una temperatura y presiona Convertir.'
+        : 'Selecciona las unidades de origen y destino.';
+      result.classList.remove('text-danger');
+    }
+
+    fromUnit.addEventListener('change', updateSelection);
+    toUnit.addEventListener('change', updateSelection);
+
+    clearButton.addEventListener('click', () => {
+      valueInput.value = '';
+      valueInput.focus();
+      result.textContent = 'Ingresa una temperatura y presiona Convertir.';
+      result.classList.remove('text-danger');
+    });
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      result.classList.remove('text-danger');
+      result.textContent = 'Convirtiendo...';
+
+      try {
+        const response = await fetch('/', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'
           },
-          body: JSON.stringify(datos)
-        }),
-          resp = await respuesta.json();
-        lblGradosFahrenheit.innerHTML = `Fahrenheit: ${resp.grados}`;
-      })
+          body: JSON.stringify({
+            from_unit: fromUnit.value,
+            to_unit: toUnit.value,
+            value: Number(valueInput.value)
+          })
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error || 'No se pudo realizar la conversión.');
+        }
+        result.textContent = `Resultado: ${Number(data.result).toFixed(2)} ${data.unit}`;
+      } catch (error) {
+        result.textContent = `Error: ${error.message}`;
+        result.classList.add('text-danger');
+      }
     });
   </script>
 </body>

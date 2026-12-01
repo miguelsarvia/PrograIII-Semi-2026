@@ -1,223 +1,82 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en" data-bs-theme="dark">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Conversor °C → °F · IA | UGB</title>
-
-  <!-- Bootstrap 5 -->
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
-    crossorigin="anonymous"
-  />
-  <!-- Bootstrap Icons -->
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-    rel="stylesheet"
-  />
-  <!-- Estilos UGB propios -->
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD - Academico - Python</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- CSS -->
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/alertify.min.css" />
+  <!-- Default theme -->
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/themes/default.min.css" />
+  <!-- Semantic UI theme -->
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/themes/semantic.min.css" />
+  <!-- Bootstrap theme -->
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/themes/bootstrap.min.css" />
 </head>
-<body>
 
-  <!-- ══════════════ BARRA SUPERIOR ══════════════ -->
-  <div class="topbar d-none d-md-block">
-    <div class="container d-flex justify-content-between align-items-center">
-      <span>
-        <i class="bi bi-geo-alt-fill me-1"></i>San Miguel, El Salvador
-      </span>
-      <span>
-        <a href="https://ugb.edu.sv" target="_blank">ugb.edu.sv</a>
-        &nbsp;·&nbsp;
-        <i class="bi bi-telephone-fill me-1"></i>(503) 2661-5000
-      </span>
+<body>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">::.. SISTEMA ACADEMICO ..::</a>
+      <div class="collapse navbar-collapse" id="mnxAcademica">
+        <div class="navbar-nav">
+
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="container-fluid">
+    <div class="position-absolute" id="conversor_grados">
+      <div class="card">
+        <div class="card-header">
+          <h3>Conversor de Grados</h3>
+        </div>
+        <div class="card-body">
+          <form id="frmConversor">
+            <div class="mb-3">
+              <label for="txtGradosCelsius" class="form-label">Celsius</label>
+              <input type="number" class="form-control" id="txtGradosCelsius" required>
+            </div>
+            <div class="mb-3">
+              <h3><span id="lblGradosFahrenheit" class="badge text-bg-light">Fahrenheit: 0</span></h3>
+            </div>
+            <button type="submit" class="btn btn-primary">Convertir</button>
+          </form>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- ══════════════ NAVBAR ══════════════ -->
-  <nav class="navbar navbar-ugb">
-    <div class="container d-flex justify-content-between align-items-center">
-
-      <!-- Logo UGB oficial -->
-      <a href="https://ugb.edu.sv" target="_blank" class="d-flex align-items-center gap-2 text-decoration-none">
-        <img
-          src="https://ugb.edu.sv/wp-content/uploads/2025/10/UGB_LOGOTIPO_HORIZONTAL_POS-2.png.webp"
-          alt="Universidad Gerardo Barrios"
-          class="navbar-logo"
-        />
-      </a>
-
-      <!-- Badge herramienta -->
-      <span class="badge badge-ugb px-3 py-2 rounded-pill">
-        <i class="bi bi-cpu me-1"></i>Herramienta IA · PrograIII
-      </span>
-
-    </div>
-  </nav>
-
-  <!-- ══════════════ HERO ══════════════ -->
-  <section class="hero-ugb">
-    <div class="container">
-      <div class="hero-pill">
-        <i class="bi bi-stars"></i>
-        Red Neuronal &nbsp;·&nbsp; conversor.h5
-      </div>
-      <h1 class="hero-title mb-3">
-        Conversor de Temperatura<br/>
-        <span class="accent">Celsius → Fahrenheit</span>
-      </h1>
-      <p class="hero-sub mb-0">
-        Inferencia en tiempo real con un modelo Keras entrenado en Python.
-        Compara el resultado del modelo vs. la fórmula matemática exacta.
-      </p>
-    </div>
-  </section>
-
-  <!-- ══════════════ MAIN ══════════════ -->
-  <main class="container my-5">
-    <div class="row justify-content-center">
-      <div class="col-12 col-md-8 col-lg-6">
-
-        <!-- ── Card principal ── -->
-        <div class="card card-ugb">
-
-          <!-- Header -->
-          <div class="card-ugb-header">
-            <div class="header-icon">
-              <i class="bi bi-thermometer-half text-white"></i>
-            </div>
-            <h5>Ingresa la temperatura en Celsius</h5>
-          </div>
-
-          <div class="card-body p-4 p-md-5">
-
-            <!-- Formulario -->
-            <form id="formConverter" novalidate>
-              <div class="mb-4">
-                <label for="inputCelsius" class="form-label form-label-ugb">
-                  Temperatura (°C)
-                </label>
-                <div class="input-group input-group-lg">
-                  <input
-                    type="number"
-                    id="inputCelsius"
-                    class="form-control celsius-input"
-                    placeholder="Ej: 100"
-                    step="any"
-                    required
-                    autofocus
-                  />
-                  <span class="input-group-text fw-bold">°C</span>
-                </div>
-                <div class="invalid-feedback">Por favor ingresa un número válido.</div>
-              </div>
-
-              <button type="submit" id="btnConvertir" class="btn btn-ugb w-100 btn-lg">
-                <span id="btnText">
-                  <i class="bi bi-arrow-right-circle me-2"></i>Convertir con IA
-                </span>
-                <span id="btnSpinner" class="d-none">
-                  <span class="spinner-border spinner-border-sm me-2" role="status"></span>
-                  Procesando…
-                </span>
-              </button>
-            </form>
-
-            <!-- ── Panel de resultado ── -->
-            <div id="resultPanel" class="result-panel mt-4 d-none">
-
-              <div class="result-badge">
-                <div class="result-label">Resultado del modelo neuronal</div>
-                <div class="result-value" id="resultValue">—</div>
-                <div class="result-unit">°F</div>
-              </div>
-
-              <!-- Comparación -->
-              <div class="comparison-box mt-3">
-                <div class="row text-center g-2">
-                  <div class="col-6">
-                    <div class="small text-muted fw-semibold">Entrada</div>
-                    <div class="fw-bold fs-5" id="cmpCelsius">—</div>
-                    <div class="small text-muted">°C</div>
-                  </div>
-                  <div class="col-6">
-                    <div class="small text-muted fw-semibold">Fórmula exacta</div>
-                    <div class="fw-bold fs-5 text-success" id="cmpFormula">—</div>
-                    <div class="small text-muted">°F</div>
-                  </div>
-                </div>
-                <div class="text-center mt-2">
-                  <span class="badge rounded-pill px-3 py-1" id="errorBadge"></span>
-                </div>
-              </div>
-            </div>
-
-            <!-- ── Error ── -->
-            <div id="errorPanel" class="alert alert-danger mt-4 d-none" role="alert">
-              <i class="bi bi-exclamation-triangle-fill me-2"></i>
-              <span id="errorMsg"></span>
-            </div>
-
-          </div><!-- /card-body -->
-        </div><!-- /card -->
-
-        <!-- ── Historial ── -->
-        <div id="historialCard" class="card historial-card mt-4 d-none">
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <h6 class="mb-0 fw-bold" style="color:var(--ugb-dark)">
-                <i class="bi bi-clock-history me-1" style="color:var(--ugb-orange)"></i>
-                Historial de conversiones
-              </h6>
-              <button class="btn btn-sm btn-outline-secondary rounded-pill px-3" id="btnLimpiar">
-                <i class="bi bi-trash me-1"></i>Limpiar
-              </button>
-            </div>
-            <div class="table-responsive">
-              <table class="table table-sm table-hover align-middle mb-0">
-                <thead>
-                  <tr>
-                    <th>°C</th>
-                    <th>°F Modelo</th>
-                    <th>°F Exacto</th>
-                    <th>Error</th>
-                  </tr>
-                </thead>
-                <tbody id="historialBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </main>
-
-  <!-- ══════════════ FOOTER ══════════════ -->
-  <footer class="ugb-footer">
-    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-      <img
-        src="https://ugb.edu.sv/wp-content/uploads/2025/10/UGB_LOGOTIPO_HORIZONTAL_NEG-3.png.webp"
-        alt="UGB Logo"
-        class="footer-logo"
-      />
-      <span>
-        Programación III &nbsp;·&nbsp; Semestre 2026 &nbsp;·&nbsp;
-        Modelo <code style="color:var(--ugb-orange)">conversor.h5</code>
-        &nbsp;·&nbsp;
-        <a href="https://ugb.edu.sv" target="_blank">ugb.edu.sv</a>
-      </span>
-    </div>
-  </footer>
-
-  <!-- Bootstrap 5 JS -->
-  <script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc4s9bIOgUxi8T/jzmzj44g0LEp6YBTBK0HdG/Y0s"
-    crossorigin="anonymous"
-  ></script>
-  <script src="app.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.1/jquery-ui.min.js"
+    integrity="sha512-MSOo1aY+3pXCOCdGAYoBZ6YGI0aragoQsg1mKKBHXCYPIWxamwOE7Drh+N5CPgGI5SA9IEKJiPjdfqWFWmZtRA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- JavaScript -->
+  <script src="//cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", event => {
+      frmConversor.addEventListener('submit', async e => {
+        e.preventDefault();
+        let datos = {
+          celsius: txtGradosCelsius.value
+        };
+        let respuesta = await fetch('http://localhost:3000', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(datos)
+        }),
+          resp = await respuesta.json();
+        lblGradosFahrenheit.innerHTML = `Fahrenheit: ${resp.grados}`;
+      })
+    });
+  </script>
 </body>
+
 </html>

@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Conversor °C → °F · IA</title>
+  <title>Conversor °C → °F · IA | UGB</title>
 
-  <!-- Bootstrap 5 CDN -->
+  <!-- Bootstrap 5 -->
   <link
     href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
     rel="stylesheet"
@@ -17,48 +17,78 @@
     href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     rel="stylesheet"
   />
-  <!-- Estilos propios -->
+  <!-- Estilos UGB propios -->
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- ═══════════════════ NAVBAR ═══════════════════ -->
-  <nav class="navbar navbar-dark navbar-custom">
-    <div class="container">
-      <span class="navbar-brand d-flex align-items-center gap-2">
-        <i class="bi bi-thermometer-half fs-4"></i>
-        <span>ConversorIA</span>
+  <!-- ══════════════ BARRA SUPERIOR ══════════════ -->
+  <div class="topbar d-none d-md-block">
+    <div class="container d-flex justify-content-between align-items-center">
+      <span>
+        <i class="bi bi-geo-alt-fill me-1"></i>San Miguel, El Salvador
       </span>
-      <span class="badge bg-light text-dark px-3 py-2 rounded-pill fw-semibold">
-        <i class="bi bi-cpu me-1"></i>Modelo Neural
+      <span>
+        <a href="https://ugb.edu.sv" target="_blank">ugb.edu.sv</a>
+        &nbsp;·&nbsp;
+        <i class="bi bi-telephone-fill me-1"></i>(503) 2661-5000
       </span>
+    </div>
+  </div>
+
+  <!-- ══════════════ NAVBAR ══════════════ -->
+  <nav class="navbar navbar-ugb">
+    <div class="container d-flex justify-content-between align-items-center">
+
+      <!-- Logo UGB oficial -->
+      <a href="https://ugb.edu.sv" target="_blank" class="d-flex align-items-center gap-2 text-decoration-none">
+        <img
+          src="https://ugb.edu.sv/wp-content/uploads/2025/10/UGB_LOGOTIPO_HORIZONTAL_POS-2.png.webp"
+          alt="Universidad Gerardo Barrios"
+          class="navbar-logo"
+        />
+      </a>
+
+      <!-- Badge herramienta -->
+      <span class="badge badge-ugb px-3 py-2 rounded-pill">
+        <i class="bi bi-cpu me-1"></i>Herramienta IA · PrograIII
+      </span>
+
     </div>
   </nav>
 
-  <!-- ═══════════════════ HERO ═══════════════════ -->
-  <section class="hero-section text-center text-white py-5">
+  <!-- ══════════════ HERO ══════════════ -->
+  <section class="hero-ugb">
     <div class="container">
-      <h1 class="display-5 fw-bold mb-2">Celsius <span class="text-warning">→</span> Fahrenheit</h1>
-      <p class="lead opacity-75">
-        Conversión impulsada por una red neuronal entrenada con TensorFlow&nbsp;/&nbsp;Keras
+      <div class="hero-pill">
+        <i class="bi bi-stars"></i>
+        Red Neuronal &nbsp;·&nbsp; conversor.h5
+      </div>
+      <h1 class="hero-title mb-3">
+        Conversor de Temperatura<br/>
+        <span class="accent">Celsius → Fahrenheit</span>
+      </h1>
+      <p class="hero-sub mb-0">
+        Inferencia en tiempo real con un modelo Keras entrenado en Python.
+        Compara el resultado del modelo vs. la fórmula matemática exacta.
       </p>
     </div>
   </section>
 
-  <!-- ═══════════════════ MAIN CARD ═══════════════════ -->
+  <!-- ══════════════ MAIN ══════════════ -->
   <main class="container my-5">
     <div class="row justify-content-center">
       <div class="col-12 col-md-8 col-lg-6">
 
-        <!-- Card principal -->
-        <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+        <!-- ── Card principal ── -->
+        <div class="card card-ugb">
 
-          <!-- Header de la card -->
-          <div class="card-header-custom text-white p-4">
-            <h5 class="mb-0 d-flex align-items-center gap-2">
-              <i class="bi bi-lightning-charge-fill text-warning"></i>
-              Ingresa la temperatura
-            </h5>
+          <!-- Header -->
+          <div class="card-ugb-header">
+            <div class="header-icon">
+              <i class="bi bi-thermometer-half text-white"></i>
+            </div>
+            <h5>Ingresa la temperatura en Celsius</h5>
           </div>
 
           <div class="card-body p-4 p-md-5">
@@ -66,8 +96,8 @@
             <!-- Formulario -->
             <form id="formConverter" novalidate>
               <div class="mb-4">
-                <label for="inputCelsius" class="form-label fw-semibold text-muted">
-                  <i class="bi bi-thermometer me-1"></i>Temperatura en Celsius (°C)
+                <label for="inputCelsius" class="form-label form-label-ugb">
+                  Temperatura (°C)
                 </label>
                 <div class="input-group input-group-lg">
                   <input
@@ -84,46 +114,47 @@
                 <div class="invalid-feedback">Por favor ingresa un número válido.</div>
               </div>
 
-              <button type="submit" id="btnConvertir" class="btn btn-convert w-100 btn-lg">
+              <button type="submit" id="btnConvertir" class="btn btn-ugb w-100 btn-lg">
                 <span id="btnText">
                   <i class="bi bi-arrow-right-circle me-2"></i>Convertir con IA
                 </span>
                 <span id="btnSpinner" class="d-none">
                   <span class="spinner-border spinner-border-sm me-2" role="status"></span>
-                  Procesando...
+                  Procesando…
                 </span>
               </button>
             </form>
 
-            <!-- ─── Resultado ─── -->
+            <!-- ── Panel de resultado ── -->
             <div id="resultPanel" class="result-panel mt-4 d-none">
-              <div class="result-badge text-center">
-                <div class="result-label text-muted small mb-1">Resultado del modelo</div>
+
+              <div class="result-badge">
+                <div class="result-label">Resultado del modelo neuronal</div>
                 <div class="result-value" id="resultValue">—</div>
                 <div class="result-unit">°F</div>
               </div>
 
               <!-- Comparación -->
-              <div class="comparison-box mt-3 p-3 rounded-3">
+              <div class="comparison-box mt-3">
                 <div class="row text-center g-2">
                   <div class="col-6">
-                    <div class="small text-muted">Entrada</div>
+                    <div class="small text-muted fw-semibold">Entrada</div>
                     <div class="fw-bold fs-5" id="cmpCelsius">—</div>
                     <div class="small text-muted">°C</div>
                   </div>
                   <div class="col-6">
-                    <div class="small text-muted">Fórmula exacta</div>
+                    <div class="small text-muted fw-semibold">Fórmula exacta</div>
                     <div class="fw-bold fs-5 text-success" id="cmpFormula">—</div>
                     <div class="small text-muted">°F</div>
                   </div>
                 </div>
                 <div class="text-center mt-2">
-                  <span class="badge" id="errorBadge"></span>
+                  <span class="badge rounded-pill px-3 py-1" id="errorBadge"></span>
                 </div>
               </div>
             </div>
 
-            <!-- Mensaje de error -->
+            <!-- ── Error ── -->
             <div id="errorPanel" class="alert alert-danger mt-4 d-none" role="alert">
               <i class="bi bi-exclamation-triangle-fill me-2"></i>
               <span id="errorMsg"></span>
@@ -132,25 +163,26 @@
           </div><!-- /card-body -->
         </div><!-- /card -->
 
-        <!-- Historial -->
-        <div id="historialCard" class="card shadow border-0 rounded-4 mt-4 d-none">
-          <div class="card-body p-4">
+        <!-- ── Historial ── -->
+        <div id="historialCard" class="card historial-card mt-4 d-none">
+          <div class="card-body">
             <div class="d-flex justify-content-between align-items-center mb-3">
-              <h6 class="mb-0 fw-semibold text-muted">
-                <i class="bi bi-clock-history me-1"></i>Historial de conversiones
+              <h6 class="mb-0 fw-bold" style="color:var(--ugb-dark)">
+                <i class="bi bi-clock-history me-1" style="color:var(--ugb-orange)"></i>
+                Historial de conversiones
               </h6>
-              <button class="btn btn-sm btn-outline-secondary rounded-pill" id="btnLimpiar">
+              <button class="btn btn-sm btn-outline-secondary rounded-pill px-3" id="btnLimpiar">
                 <i class="bi bi-trash me-1"></i>Limpiar
               </button>
             </div>
             <div class="table-responsive">
               <table class="table table-sm table-hover align-middle mb-0">
-                <thead class="table-light">
+                <thead>
                   <tr>
                     <th>°C</th>
-                    <th>°F (Modelo)</th>
-                    <th>°F (Exacto)</th>
-                    <th>Error (enteros)</th>
+                    <th>°F Modelo</th>
+                    <th>°F Exacto</th>
+                    <th>Error</th>
                   </tr>
                 </thead>
                 <tbody id="historialBody"></tbody>
@@ -163,10 +195,21 @@
     </div>
   </main>
 
-  <!-- ═══════════════════ FOOTER ═══════════════════ -->
-  <footer class="text-center text-muted small py-4">
-    <i class="bi bi-braces me-1"></i>
-    Servidor Python nativo &nbsp;·&nbsp; Modelo <code>conversor.h5</code> &nbsp;·&nbsp; Bootstrap 5
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer class="ugb-footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <img
+        src="https://ugb.edu.sv/wp-content/uploads/2025/10/UGB_LOGOTIPO_HORIZONTAL_NEG-3.png.webp"
+        alt="UGB Logo"
+        class="footer-logo"
+      />
+      <span>
+        Programación III &nbsp;·&nbsp; Semestre 2026 &nbsp;·&nbsp;
+        Modelo <code style="color:var(--ugb-orange)">conversor.h5</code>
+        &nbsp;·&nbsp;
+        <a href="https://ugb.edu.sv" target="_blank">ugb.edu.sv</a>
+      </span>
+    </div>
   </footer>
 
   <!-- Bootstrap 5 JS -->
@@ -175,7 +218,6 @@
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc4s9bIOgUxi8T/jzmzj44g0LEp6YBTBK0HdG/Y0s"
     crossorigin="anonymous"
   ></script>
-  <!-- Lógica propia -->
   <script src="app.js"></script>
 </body>
 </html>
